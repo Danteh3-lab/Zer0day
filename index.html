@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zeroday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-name">Zeroday</div>
+          <div class="brand-subtitle">Seeded identity emulator</div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item is-active" data-nav="dashboard" data-mutation-lock>Dashboard</button>
+          <button class="nav-item" data-nav="seeds" data-mutation-lock>Seed Manager</button>
+          <button class="nav-item" data-nav="oneclick" data-mutation-lock>One Click</button>
+          <button class="nav-item" data-nav="checker" data-mutation-lock>HWID Checker</button>
+          <button class="nav-item" data-nav="logs" data-mutation-lock>Logs</button>
+          <button class="nav-item" data-nav="about" data-mutation-lock>About</button>
+        </nav>
+        <div class="sidebar-footer">v<span id="app-version">0.0.0</span></div>
+      </aside>
+      <main class="content">
+        <header class="titlebar">
+          <div class="title-left">
+            <span class="status-dot"></span>
+            <span id="status-text">Idle</span>
+          </div>
+          <div class="window-controls">
+            <button class="window-btn" data-window="minimize" data-mutation-lock>-</button>
+            <button class="window-btn" data-window="maximize" data-mutation-lock>+</button>
+            <button class="window-btn close" data-window="close" data-mutation-lock>x</button>
+          </div>
+        </header>
+
+        <section class="page is-active" data-page="dashboard">
+          <h1>Dashboard</h1>
+          <p>Monitor active seed, mutation status, and recent actions.</p>
+          <div class="grid">
+            <div class="card">
+              <h3>Active Seed</h3>
+              <p>Select a seed to start emulation flows.</p>
+            </div>
+            <div class="card">
+              <h3>One Click</h3>
+              <p>Run emulate + clean with a single action.</p>
+            </div>
+            <div class="card">
+              <h3>HWID Check</h3>
+              <p>Validate current state against a seed profile.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="seeds">
+          <h1>Seed Manager</h1>
+          <div class="grid two">
+            <div class="card">
+              <h3>Create Seed</h3>
+              <label class="field">
+                <span>Name</span>
+                <input id="seed-name" type="text" placeholder="Zeroday Seed" />
+              </label>
+              <label class="field">
+                <span>Seed (optional)</span>
+                <input id="seed-value" type="text" placeholder="Leave blank to auto-generate" />
+              </label>
+              <label class="field">
+                <span>Notes</span>
+                <textarea id="seed-notes" rows="3" placeholder="Personal serials, usage notes..."></textarea>
+              </label>
+              <button id="create-seed" class="primary" data-mutation-lock>Create Seed</button>
+            </div>
+            <div class="card">
+              <h3>Stored Seeds</h3>
+              <div id="seed-list" class="seed-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="oneclick">
+          <h1>One Click Emulation + Clean</h1>
+          <p>Runs registry spoofing, MAC spoofing, network resets, safe browser cleanup, app masking, telemetry blocks, and temp cleanup.</p>
+          <div class="card">
+            <label class="field">
+              <span>Seed</span>
+              <select id="seed-select-oneclick"></select>
+            </label>
+            <button id="run-oneclick" class="primary" data-mutation-lock>Run One Click</button>
+          </div>
+        </section>
+
+        <section class="page" data-page="checker">
+          <h1>HWID Checker</h1>
+          <p>Compare current identifiers against the selected seed.</p>
+          <div class="card">
+            <label class="field">
+              <span>Seed</span>
+              <select id="seed-select-check"></select>
+            </label>
+            <button id="run-check" class="primary" data-mutation-lock>Run Check</button>
+            <pre id="check-results" class="terminal"></pre>
+          </div>
+        </section>
+
+        <section class="page" data-page="logs">
+          <h1>Logs</h1>
+          <div id="terminal" class="terminal"></div>
+        </section>
+
+        <section class="page" data-page="about">
+          <h1>About Zeroday</h1>
+          <p>Built from scratch with deterministic seed emulation, transactional safety, and safe cleanup defaults.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="renderer/mutationUiState.js" defer></script>
+    <script src="renderer/renderer.js" defer></script>
+  </body>
+</html>

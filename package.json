@@ -1,0 +1,39 @@
+{
+  "name": "zeroday",
+  "version": "0.1.0",
+  "description": "Zeroday device identity emulator for Windows",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "test": "node --test tests",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "debug": "^4.3.4",
+    "regedit": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "^29.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.zeroday.app",
+    "productName": "Zeroday",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "requestedExecutionLevel": "requireAdministrator"
+    }
+  }
+}
